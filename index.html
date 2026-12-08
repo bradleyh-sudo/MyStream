@@ -40,6 +40,9 @@ body{font:16px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif
 .navtab{height:38px;padding:0 10px;border-radius:10px;font-size:15px;font-weight:650;color:var(--muted);white-space:nowrap}
 .navtab.on{color:var(--text);background:var(--surface2)}
 .navtab.on::after{content:"";display:block;height:3px;border-radius:3px;background:var(--accent);margin:2px 6px -5px}
+@media (max-width:430px){.navin{padding:6px 6px;gap:0}.navtab{padding:0 6px;font-size:14px}.navspace{min-width:2px}}
+@media (max-width:380px){.navtab{padding:0 5px;font-size:13.5px}}
+@media (max-width:340px){.navtab{padding:0 3px;font-size:12px}.navtab.on::after{margin:2px 3px -5px}}
 .navspace{flex:1;min-width:4px}
 .navadd{width:38px;height:38px;border-radius:999px;background:var(--accent);color:var(--accent-ink);display:inline-flex;align-items:center;justify-content:center;flex:none}
 .navadd svg{width:20px;height:20px}
@@ -365,7 +368,36 @@ body.has-bulk{padding-bottom:calc(env(safe-area-inset-bottom) + 150px)}
 .frank.top3{background:#d9a06b;color:#2e1a08}
 .rankquick{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .sheet .rankquick .btn{width:100%;height:40px}
-.watchrow{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:2px 0 14px}
+.watchrow{display:flex;align-items:center;gap:10px 14px;flex-wrap:wrap;margin:2px 0 14px}
+.recbtn{gap:7px;height:40px;padding:0 14px}
+.refbar{display:flex;align-items:center;gap:10px}
+.refbar span{flex:1;font-size:14px;line-height:1.35}
+.refx{font-size:22px;line-height:1;color:inherit;opacity:.7;padding:0 4px}
+.fr-page{padding:4px 0 40px}
+.fr-hero{text-align:center;padding:40px 12px;display:flex;flex-direction:column;align-items:center;gap:12px}
+.fr-hero svg{color:var(--accent)}
+.fr-hero .btn{width:100%;max-width:320px}
+.fr-invite{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:10px;margin-bottom:8px}
+.fr-invite h2{font-size:20px}
+.fr-btns{display:flex;gap:10px;flex-wrap:wrap}
+.fr-btns .btn{flex:1;min-width:140px;gap:8px}
+.fr-name{text-align:left;padding:0;font-size:14px}
+.fr-item .body,.fr-friend .body{flex:1;min-width:0}
+.fr-item .title,.fr-friend .title{font-weight:650}
+.fr-item .poster{width:44px;height:64px}
+.fr-tag{display:inline-block;margin-top:4px;font-size:12px;font-weight:650;color:var(--accent);background:color-mix(in srgb,var(--accent) 14%,transparent);border-radius:999px;padding:2px 8px}
+.fr-rank{font-size:18px;font-weight:800;width:24px;text-align:center;color:var(--muted);flex:none}
+.fr-av{width:40px;height:40px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;font-weight:800;background:var(--accent);color:var(--accent-ink)}
+.fr-av.big{width:60px;height:60px;font-size:26px}
+.fr-friend svg{width:18px;height:18px;color:var(--muted);transform:rotate(-90deg)}
+.fr-talk{display:flex;flex-direction:column;gap:8px}
+.fr-talkrow{display:flex;gap:12px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:10px 12px;font-size:14px;line-height:1.4}
+.fr-talkrow .fr-av{width:32px;height:32px}
+.fr-head{display:flex;gap:14px;align-items:center;margin:8px 0 14px}
+.fr-head h2{font-size:20px;line-height:1.25}
+.fr-cta{display:flex;flex-direction:column;gap:10px;margin-bottom:6px}
+.fr-page > .btn{width:100%;margin-bottom:6px;gap:8px}
+.danger-text{color:var(--danger);margin-top:18px}
 .watchbtn{gap:8px;text-decoration:none}
 .morewatch{text-decoration:none;font-size:14px;padding:0}
 .content .watchrow{margin:0}
@@ -478,6 +510,7 @@ body.landing-on{overflow:hidden}
     <button class="navtab" data-tab="home">Watching</button>
     <button class="navtab" data-tab="favorites">Favorites</button>
     <button class="navtab" data-tab="explore">Explore</button>
+    <button class="navtab" data-tab="friends">Friends</button>
     <span class="navspace"></span>
     <button class="navadd" id="addBtn" aria-label="Add show or movie" title="Add show or movie"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
     <button class="navgear" id="menuBtn" aria-label="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
@@ -834,6 +867,7 @@ function go(hash) { location.hash = hash; }
 let currentRoute = null, prevRoute = null;
 function render() {
   const h = location.hash.replace(/^#\/?/, "");
+  const [path, qstr] = h.split("?"), q = new URLSearchParams(qstr || "");
   if (h !== currentRoute) {
     prevRoute = currentRoute; currentRoute = h;
     if (h !== "" && h !== "/") { sel.on = false; sel.items.clear(); }
@@ -841,8 +875,11 @@ function render() {
   }
   $("#bulkBar").hidden = true; document.body.classList.remove("has-bulk");
   window.scrollTo(0, 0);
-  const showMatch = h.match(/^show\/(\d+)$/);
-  const tab = h === "explore" || h === "favorites" ? h : h === "add" || showMatch || h.startsWith("join/") ? null : "home";
+  const showMatch = path.match(/^show\/(\d+)$/);
+  const userMatch = path.match(/^(u|invite)\/([\w-]+)$/), movieMatch = path.match(/^movie\/(\d+)$/);
+  if (q.get("from")) noteReferral(q.get("from"), q.get("n"));
+  if (userMatch) noteReferral(userMatch[2], q.get("n"));
+  const tab = path === "explore" || path === "favorites" || path === "friends" || userMatch ? (userMatch ? "friends" : path) : path === "add" || showMatch || h.startsWith("join/") ? null : "home";
   if (tab) lastTab = tab;
   $("#tabs").querySelectorAll(".navtab").forEach(b => b.classList.toggle("on", b.dataset.tab === lastTab));
   $("#addBtn").classList.toggle("on", h === "add");
@@ -851,7 +888,14 @@ function render() {
   if (h === "explore") return renderExplore();
   if (h.startsWith("join/")) { const [id, q] = h.slice(5).split("?"); return renderJoin(id, new URLSearchParams(q || "").get("n") || "a shared list"); }
   if (h === "favorites") return renderFavorites();
-  const m = h.match(/^show\/(\d+)$/);
+  if (path === "friends") return renderFriends();
+  if (userMatch) return renderUser(userMatch[2], q.get("n") || "", userMatch[1] === "invite");
+  if (movieMatch) {   // a recommended movie: open it over your list
+    history.replaceState(null, "", "#/"); currentRoute = "";
+    renderHome();
+    return openExploreItem("movie", movieMatch[1], fallbackMovie(movieMatch[1], q.get("t"), q.get("p")));
+  }
+  const m = path.match(/^show\/(\d+)$/);
   if (m && db.shows[m[1]]) return renderShow(m[1]);
   if (m) return renderPreview(m[1]);
   renderHome();
@@ -1234,10 +1278,15 @@ function openMainMenu() {
     ${!account.enabled ? `<p>Accounts aren't switched on for this copy of the app yet.</p>`
       : u ? `<p>Signed in as <b>${esc(u.email)}</b>.<br><span id="syncLine">${esc(syncStatusText())}</span></p>
              <button class="btn ghost" data-a="lists">${ICON.people.replace("<svg", '<svg width="18" height="18"')} Lists &amp; sharing</button>
-             <button class="btn ghost" data-a="signout">Sign out</button>`
+             <button class="btn ghost" data-a="dname">Your name for friends: ${esc(myName())}</button>
+             <button class="btn ghost" data-a="signout">Sign out</button>
+             <button class="btn danger" data-a="delacct">Delete account</button>`
           : `<p>Create a free account to save your shows and movies, and see them on any phone or computer.</p>
              <button class="btn" data-a="register">Create account</button>
              <button class="btn ghost" data-a="signin">Sign in</button>`}
+    ${u ? `<h3 style="margin-top:8px">Friends</h3>
+    <label class="tog"><input type="checkbox" id="profileOn" ${settings().profileOn ? "checked" : ""}><span class="track"></span>Friends can see my list</label>
+    <p class="sub">Your name, what you're watching and your top movies, for friends and anyone you send your link to. Never your email or episode progress.</p>` : ""}
     <h3 style="margin-top:8px">Favorite categories</h3>
     <p>TV shows and movies each have their own list.</p>
     <button class="btn ghost" data-a="cats">Edit categories</button>
@@ -1263,6 +1312,9 @@ function openMainMenu() {
     on("exset", () => { close(); openExploreSettings(); });
     on("cats", () => { close(); openCategoryManager(); });
     on("tour", () => { close(); openTutorial(); });
+    on("dname", () => { close(); openNameSheet(openMainMenu); });
+    on("delacct", () => { close(); openDeleteAccount(); });
+    const po = m.querySelector("#profileOn"); if (po) po.onchange = () => { settings().profileOn = po.checked; saveDb(); pushProfile(); toast(po.checked ? "Friends can see your list." : "Your list is hidden from friends."); };
     const ss = m.querySelector("#shareStats"); if (ss) ss.onchange = () => { settings().shareStats = ss.checked; saveDb(); pushStats(); toast(ss.checked ? "Your list counts toward Popular on MyStream." : "Your list is no longer included."); };
   });
 }
@@ -1500,7 +1552,6 @@ async function toggleShowFav(id) {
 }
 
 /* ---------- lists: switcher, shared lists, invites ---------- */
-const myName = () => (account.user && (account.user.name || account.user.email)) || "Someone";
 function memberSummary(k) {
   const L = db.lists[k], me = account.user && account.user.uid;
   const others = (L.members || []).filter(u => u !== me).map(u => ((L.memberNames || {})[u] || "Someone").split("@")[0]);
@@ -2025,11 +2076,11 @@ function watchUrl(title, service) {
   return `https://www.google.com/search?q=${encodeURIComponent(`watch "${title}" on ${service}`)}`;
 }
 const justWatchUrl = title => `https://www.justwatch.com/${region().toLowerCase()}/search?q=${encodeURIComponent(title)}`;
-function watchLinksHtml(title, service) {
+function watchLinksHtml(title, service, extra = "") {
   const PLAY = '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg>';
   return `<div class="watchrow">
     ${service ? `<a class="btn watchbtn" href="${esc(watchUrl(title, service))}" target="_blank" rel="noopener">${PLAY} Watch on ${esc(service)}</a>` : ""}
-    ${service ? "" : `<a class="linkish morewatch" href="${esc(justWatchUrl(title))}" target="_blank" rel="noopener">Where to watch ↗</a>`}</div>`;
+    ${service ? "" : `<a class="linkish morewatch" href="${esc(justWatchUrl(title))}" target="_blank" rel="noopener">Where to watch ↗</a>`}${extra}</div>`;
 }
 
 /* ---------- show profile (preview for shows not in your list) ---------- */
@@ -2052,9 +2103,9 @@ async function renderPreview(id) {
   let sh = previewCache[id];
   if (!sh) {
     try { sh = previewCache[id] = await fetchShow(id); }
-    catch (e) { if (location.hash === "#/show/" + id) app.querySelector(".spinner").outerHTML = `<div class="err">${netProblem(e)}</div>`; return; }
+    catch (e) { if (routePath() === "show/" + id) app.querySelector(".spinner").outerHTML = `<div class="err">${netProblem(e)}</div>`; return; }
   }
-  if (location.hash !== "#/show/" + id) return;
+  if (routePath() !== "show/" + id) return;
   if (db.shows[id]) return renderShow(id);
   const info = profileInfoHtml(sh);
   const seasons = new Map();
@@ -2075,7 +2126,7 @@ async function renderPreview(id) {
       </div>
     </div>
     ${info.summary}
-    ${watchLinksHtml(sh.name, sh.defaultService)}
+    ${watchLinksHtml(sh.name, sh.defaultService, recBtnHtml("tv", id, sh.name, sh.image))}
     <div class="profile-actions">
       <button class="btn" id="pvAdd">${ICON.star.replace("<svg", '<svg width="18" height="18" class="fillsvg"')} Add to Watching</button>
       <button class="btn ghost" id="pvWatched">${ICON.check.replace("<svg", '<svg width="18" height="18"')} Mark as watched</button>
@@ -2572,7 +2623,8 @@ async function openExploreItem(type, id, fallback) {
         ${(d.genres || []).length ? `<div class="sub">${d.genres.slice(0, 3).map(g => esc(g.name)).join(", ")}</div>` : ""}</div>
     </div>
     ${flat.length ? `<div class="where"><span class="sub">Streaming on</span>${flat.slice(0, 5).map(p => `<span class="pv">${p.logo_path ? `<img onerror="this.remove()" src="${IMG}w92${esc(p.logo_path)}" alt="">` : ""}${esc(friendlyProvider(p.provider_name))}</span>`).join("")}</div>` : ""}
-    ${watchLinksHtml(title, (type === "movie" && movie && movie.service) || (show && show.service) || (flat[0] ? friendlyProvider(flat[0].provider_name) : ""))}
+    ${watchLinksHtml(title, (type === "movie" && movie && movie.service) || (show && show.service) || (flat[0] ? friendlyProvider(flat[0].provider_name) : ""),
+      type === "movie" ? recBtnHtml("movie", id, title, d.poster_path || (movie && movie.poster)) : show ? recBtnHtml("tv", show.id, title, show.image) : "")}
     ${d.overview ? `<p class="overview">${esc(d.overview)}</p>` : ""}
     <div id="itemErr"></div>
     ${type === "tv"
@@ -2728,7 +2780,7 @@ function renderShow(id) {
         </div>
       </div>
     </div>
-    <div id="watchRow">${watchLinksHtml(show.name, show.service)}</div>
+    <div id="watchRow">${watchLinksHtml(show.name, show.service, recBtnHtml("tv", show.id, show.name, show.image))}</div>
     ${profileInfoHtml(show).summary}
     ${isListed(show) ? `<div class="seg" id="breakSeg" role="group" aria-label="Watching or taking a break">
       <button data-break="0">Watching</button><button data-break="1">Take a break</button></div>` : ""}
@@ -2768,7 +2820,7 @@ function renderShow(id) {
     v = v.trim();
     if (v !== (show.service || "")) { show.service = v; saveDb(); }
     $("#svcIco").innerHTML = serviceIcon(v, 40);
-    $("#watchRow").innerHTML = watchLinksHtml(show.name, v);
+    $("#watchRow").innerHTML = watchLinksHtml(show.name, v, recBtnHtml("tv", show.id, show.name, show.image));
     svc.innerHTML = serviceOptions(show);
     $("#svcOtherRow").hidden = true;
   };
@@ -2791,10 +2843,10 @@ function renderShow(id) {
     else { eps.forEach(e => show.watched[e.id] = show.watched[e.id] || Date.now()); show.lastWatchedAt = Date.now(); }
     saveDb(); redrawSeasons(id);
     toast(allSeen ? `Unmarked all of ${show.name}.` : `Marked all ${eps.length} episodes of ${show.name} as watched.`, "Undo",
-      () => { show.watched = before; saveDb(); if (location.hash === "#/show/" + id) redrawSeasons(id); });
+      () => { show.watched = before; saveDb(); if (routePath() === "show/" + id) redrawSeasons(id); });
   };
 
-  refreshShow(id).then(changed => { if (changed && location.hash === "#/show/" + id) renderShow(id); }).catch(() => {});
+  refreshShow(id).then(changed => { if (changed && routePath() === "show/" + id) renderShow(id); }).catch(() => {});
 }
 function summaryHtml(show) {
   const w = show.watched || {};
@@ -2935,7 +2987,10 @@ const FIREBASE_CONFIG = {
   appId: "1:950037467753:web:1d5b5d8b472d4d8d1188f8"
 };
 const FB_SDK = "https://www.gstatic.com/firebasejs/13.2.0/";
+// Running inside the iPhone/Android app (Capacitor) instead of a browser.
+const IS_NATIVE = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
 const account = { enabled: !!(FIREBASE_CONFIG || window.MYSHOWS_TEST_BACKEND), ready: false, user: null, lastSync: 0, error: "", syncing: false };
+let backendReadyDone; const backendReady = new Promise(r => { backendReadyDone = r; });
 let backend = null, unwatchMe = null, unwatchLists = null, applyingRemote = false, pendingActivate = null;
 const pushTimers = {};   // list key -> pending save
 
@@ -2972,7 +3027,17 @@ async function loadBackend() {
     // Popular on MyStream: one anonymous summary per person (titles only), readable by signed-in users
     saveStats: (uid, data) => F.setDoc(F.doc(fs, "stats", uid), data),
     deleteStats: uid => F.deleteDoc(F.doc(fs, "stats", uid)),
-    loadStats: async () => (await F.getDocs(F.collection(fs, "stats"))).docs.map(d => ({ id: d.id, data: d.data() }))
+    loadStats: async () => (await F.getDocs(F.collection(fs, "stats"))).docs.map(d => ({ id: d.id, data: d.data() })),
+    // Friends: each person's profile (name, list, top movies), readable by anyone with the link; only you can write yours.
+    saveProfile: (uid, data) => F.setDoc(F.doc(fs, "profiles", uid), data),
+    deleteProfile: uid => F.deleteDoc(F.doc(fs, "profiles", uid)),
+    getProfile: async uid => { const snap = await F.getDoc(F.doc(fs, "profiles", uid)); return snap.exists() ? snap.data() : null; },
+    profilesWithFriend: async uid => (await F.getDocs(F.query(F.collection(fs, "profiles"), F.where("friends", "array-contains", uid)))).docs.map(d => ({ id: d.id, data: d.data() })),
+    countInvited: async uid => (await F.getDocs(F.query(F.collection(fs, "profiles"), F.where("invitedBy", "==", uid)))).size,
+    deleteAccount: async uid => {
+      for (const c of ["stats", "profiles", "users"]) { try { await F.deleteDoc(F.doc(fs, c, uid)); } catch {} }
+      await A.deleteUser(auth.currentUser);
+    }
   };
 }
 function deviceId() {
@@ -2988,7 +3053,8 @@ function listPayload(key) {
     shows[id] = keep;
   }
   const out = { shows, movies: L.movies || {}, favCategories: L.favCategories || null, favCategoriesMovie: L.favCategoriesMovie || null };
-  if (key === "me") { const st = settings(); out.v = 1; out.settings = { view: st.view, region: st.region, tmdbKey: st.tmdbKey, hideEnded: st.hideEnded, mySubs: st.mySubs, myFree: st.myFree, collapsed: st.collapsed, mode: st.mode, exHidden: st.exHidden, exHiddenTv: st.exHiddenTv, shareStats: st.shareStats }; }
+  if (key === "me") { const st = settings(); out.v = 1; out.settings = { view: st.view, region: st.region, tmdbKey: st.tmdbKey, hideEnded: st.hideEnded, mySubs: st.mySubs, myFree: st.myFree, collapsed: st.collapsed, mode: st.mode, exHidden: st.exHidden, exHiddenTv: st.exHiddenTv, shareStats: st.shareStats,
+    friends: st.friends, friendsRemoved: st.friendsRemoved, profileOn: st.profileOn, displayName: st.displayName, invitedBy: st.invitedBy }; }
   else out.name = L.name || "Shared list";
   return JSON.parse(JSON.stringify(out)); // drops undefined values (Firestore rejects them)
 }
@@ -3062,10 +3128,10 @@ function onLocalChange() {
 function schedulePush(key, ms = 1200) { clearTimeout(pushTimers[key]); pushTimers[key] = setTimeout(() => pushNow(key), ms); }
 async function pushNow(key = "me") {
   clearTimeout(pushTimers[key]); delete pushTimers[key];
-  if (!account.user || !db.lists[key]) return;
+  if (!account.user || !db.lists[key] || account.deleting) return;
   account.syncing = true; updateSyncLine();
   try {
-    if (key === "me") { await backend.save(account.user.uid, cloudData()); pushStats(); }
+    if (key === "me") { await backend.save(account.user.uid, cloudData()); pushStats(); pushProfile(); }
     else await backend.saveList(key, { ...listPayload(key), updatedAt: Date.now() });
     if (db.lists[key]) markSynced(key);
     account.lastSync = Date.now(); account.error = "";
@@ -3111,8 +3177,10 @@ function onLists(docs) {
 }
 async function linkAccount(user) {
   account.user = user; account.error = "";
+  let isNew = false;
   try {
     const cloud = await backend.load(user.uid);
+    isNew = !cloud;
     if (db.linkedUid === user.uid) {
       if (syncOf("me").dirty || !cloud) await pushNow("me"); else applyListData("me", cloud);
     } else {
@@ -3125,6 +3193,8 @@ async function linkAccount(user) {
   } catch (e) {
     account.error = "Couldn't reach your account. Your changes are kept on this device.";
   }
+  processPendingInvite(isNew);
+  discoverFriends();
   refreshQuiet(); backgroundRefresh();
   const onErr = () => { account.error = "Lost connection to your account."; updateSyncLine(); };
   if (unwatchMe) unwatchMe();
@@ -3142,10 +3212,10 @@ function syncStatusText() {
 }
 function updateSyncLine() { const el = $("#syncLine"); if (el) el.textContent = syncStatusText(); }
 function refreshQuiet() {
-  const h = location.hash.replace(/^#\/?/, "");
+  const h = routePath();
   const m = h.match(/^show\/(\d+)$/);
   if (m) {
-    if (!db.shows[m[1]]) return go("/");
+    if (!db.shows[m[1]]) return $("#pvAdd") || app.querySelector(".spinner") ? undefined : go("/");   // a preview stays put
     const y = window.scrollY; renderShow(m[1]); window.scrollTo(0, y); return;
   }
   if (h === "add") return;
@@ -3169,8 +3239,8 @@ function openAccountSheet(mode) {
   sheet(`
     <h3>${reg ? "Create your account" : "Sign in"}</h3>
     <p>${reg ? "Your shows, movies, and watched episodes will be saved to it." : "Welcome back."}</p>
-    <button class="btn google" data-a="google" type="button"><svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.6-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.5z"/></svg> Continue with Google</button>
-    <div class="or"><span>or use email</span></div>
+    <button class="btn google" data-a="google" type="button" ${IS_NATIVE ? "hidden" : ""}><svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.6-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.5z"/></svg> Continue with Google</button>
+    ${IS_NATIVE ? "" : `<div class="or"><span>or use email</span></div>`}
     <form id="acctForm" class="acct">
       <div class="field"><label for="acEmail">Email</label><input id="acEmail" type="email" autocomplete="email" required></div>
       <div class="field"><label for="acPass">Password</label><input id="acPass" type="password" autocomplete="${reg ? "new-password" : "current-password"}" minlength="6" required></div>
@@ -3260,8 +3330,9 @@ function clearLocalAfterSignOut() {
   writeLocal();
 }
 async function startAccounts() {
-  if (!account.enabled) return;
+  if (!account.enabled) return backendReadyDone();
   try { backend = await loadBackend(); } catch { backend = null; }
+  backendReadyDone();
   if (!backend) { account.ready = true; return; }
   backend.onAuth(user => {
     const wasSignedIn = !!account.user;
@@ -3269,8 +3340,10 @@ async function startAccounts() {
     if (user) { if (!account.user || account.user.uid !== user.uid) linkAccount(user); }
     else {
       account.user = null;
-      if (wasSignedIn || db.linkedUid) { delete db.linkedUid; clearLocalAfterSignOut(); toast("Signed out."); }
+      if (wasSignedIn || db.linkedUid) { delete db.linkedUid; clearLocalAfterSignOut(); if (!account.deleting) toast("Signed out."); }
+      account.deleting = false;
       refreshQuiet();
+      showRefBar();
     }
   });
 }
@@ -3278,10 +3351,10 @@ async function startAccounts() {
 /* ---------- app version + "new version ready" ---------- */
 // Bump APP_VERSION with every release. Phones (especially home-screen apps) can keep an old copy for a while;
 // this checks the live page and offers a reload when a newer version is published.
-const APP_VERSION = "2026.11.19-11";
+const APP_VERSION = "2026.12.08-1";
 let updateOffered = false;
 async function checkForUpdate() {
-  if (updateOffered || location.protocol === "file:") return;
+  if (updateOffered || location.protocol === "file:" || IS_NATIVE) return;
   try {
     const r = await fetch(location.pathname + "?v=" + Date.now(), { cache: "no-store" });
     if (!r.ok) return;
@@ -3376,6 +3449,307 @@ function fillMsDropdowns() {
 const msDetails = it => ({ id: it.id, title: it.title, name: it.name, release_date: it.release_date, poster_path: it.poster_path, overview: "", genres: [],
   "watch/providers": { results: it.svc ? { [region()]: { flatrate: [{ provider_id: 0, provider_name: it.svc }] } } : {} } });
 
+/* ---------- friends: invite links, recommendations, what friends are watching ---------- */
+// Links people share always open the website, even when sent from inside the iPhone app.
+const PUBLIC_URL = "https://bradleyh-sudo.github.io/MyStream/";
+const shareBase = () => /^https?:$/.test(location.protocol) && !/^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? location.origin + location.pathname : PUBLIC_URL;
+const routePath = () => location.hash.replace(/^#\/?/, "").split("?")[0];
+const friends = () => settings().friends || (settings().friends = {});
+const friendIds = () => Object.keys(friends());
+const isFriend = uid => !!friends()[uid];
+const myUid = () => account.user && account.user.uid;
+function myName() {
+  const st = settings(), u = account.user;
+  return (st.displayName || (u && u.name) || (u && u.email ? u.email.split("@")[0] : "") || "A friend").slice(0, 40);
+}
+const fromParam = () => account.user ? `from=${encodeURIComponent(account.user.uid)}&n=${encodeURIComponent(myName())}` : "";
+const inviteUrl = () => `${shareBase()}#/invite/${account.user.uid}?n=${encodeURIComponent(myName())}`;
+const profileUrl = () => `${shareBase()}#/u/${account.user.uid}?n=${encodeURIComponent(myName())}`;
+async function shareOrCopy(url, title, text) {
+  if (navigator.share) {
+    try { await navigator.share({ title, text, url }); return; } catch (e) { if (e && e.name === "AbortError") return; }
+  }
+  try { await navigator.clipboard.writeText(url); toast("Link copied. Paste it into a text or email."); }
+  catch { window.prompt("Copy this link:", url); }
+}
+// Making friends turns on your friend profile (Settings can turn it off).
+function friendsOn() { if (!settings().profileOn) { settings().profileOn = true; saveDb(); } pushProfile(); }
+
+// Recommend: a link to a show or movie that also introduces you.
+const tmdbPath = p => p && /image\.tmdb\.org/.test(p) ? p.replace(/^.*\/t\/p\/w\d+/, "") : (p && p.startsWith("/") ? p : "");
+function recommendUrl(type, id, title, poster) {
+  const q = [fromParam(), type === "movie" ? `t=${encodeURIComponent(title || "")}` + (tmdbPath(poster) ? `&p=${encodeURIComponent(tmdbPath(poster))}` : "") : ""].filter(Boolean).join("&");
+  return `${shareBase()}#/${type === "movie" ? "movie" : "show"}/${id}${q ? "?" + q : ""}`;
+}
+function recommend(type, id, title, poster) {
+  if (account.user) friendsOn();
+  shareOrCopy(recommendUrl(type, id, title, poster), title, `You should watch ${title}. ${account.user ? "I track what I watch on MyStream:" : "You can track it on MyStream:"}`);
+}
+const SEND = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7"/><path d="M12 3v12"/><path d="M7.5 7.5 12 3l4.5 4.5"/></svg>';
+const recBtnHtml = (type, id, title, poster) => id == null ? "" :
+  `<button class="btn ghost recbtn" type="button" data-rec="${type}" data-id="${esc(String(id))}" data-t="${esc(title || "")}" data-p="${esc(poster || "")}">${SEND} Recommend</button>`;
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-rec]"); if (!b) return;
+  e.preventDefault(); recommend(b.dataset.rec, b.dataset.id, b.dataset.t, b.dataset.p);
+});
+
+// Someone's link (an invite, their profile, or a recommendation): you become friends once you're signed in.
+let refShown = null;
+function noteReferral(uid, name) {
+  if (!uid || uid === myUid() || (account.user && isFriend(uid))) return;
+  name = String(name || "A friend").slice(0, 40);
+  if (!db.pendingInvite || db.pendingInvite.uid !== uid) { db.pendingInvite = { uid, n: name, at: Date.now() }; writeLocal(); }
+  refShown = { uid, n: name };
+  if (account.user) processPendingInvite(); else if (account.ready || !account.enabled) showRefBar();
+}
+function showRefBar() {
+  $("#refBar") && $("#refBar").remove();
+  if (!refShown || account.user || !account.enabled) return;
+  const bar = document.createElement("div");
+  bar.id = "refBar"; bar.className = "updatebar refbar";
+  bar.innerHTML = `<span><b>${esc(refShown.n)}</b> uses MyStream. Join free and you'll be friends automatically.</span>
+    <button class="btn small" data-a="join">Join free</button><button class="refx" aria-label="Dismiss">×</button>`;
+  bar.querySelector('[data-a="join"]').onclick = () => { settings().seenWelcome = true; openAccountSheet("register"); };
+  bar.querySelector(".refx").onclick = () => bar.remove();
+  document.body.appendChild(bar);
+}
+function processPendingInvite(isNew) {
+  const p = db.pendingInvite;
+  if (!p || !account.user) return;
+  delete db.pendingInvite; writeLocal();
+  $("#refBar") && $("#refBar").remove();
+  if (p.uid === myUid()) return;
+  if (isNew && !settings().invitedBy) settings().invitedBy = p.uid;
+  if (addFriend(p.uid, p.n)) toast(`You and ${p.n} are now friends on MyStream.`, "See", () => go("/friends"));
+}
+function addFriend(uid, name) {
+  if (!uid || uid === myUid() || isFriend(uid)) return false;
+  friends()[uid] = { n: String(name || "A friend").slice(0, 40), at: Date.now() };
+  if (settings().friendsRemoved) delete settings().friendsRemoved[uid];
+  fpCache.at = 0;
+  settings().profileOn = true; saveDb(); pushProfile();
+  return true;
+}
+function removeFriend(uid) {
+  delete friends()[uid];
+  (settings().friendsRemoved || (settings().friendsRemoved = {}))[uid] = 1;
+  saveDb(); pushProfile();
+}
+
+// Your friend profile: your name, what's on your list, and your top 10 movies. Only written while it's switched on.
+function profilePayload() {
+  const L = db.lists.me, newest = (a, b) => (b.addedAt || 0) - (a.addedAt || 0);
+  const tv = Object.values(L.shows || {}).filter(sh => isListed(sh) || sh.fav).sort(newest).slice(0, 80)
+    .map(sh => ({ id: sh.id, n: sh.name || "", i: sh.image || "", s: sh.service || "", l: isListed(sh) ? 1 : 0, f: sh.fav ? 1 : 0 }));
+  const movies = Object.values(L.movies || {}).filter(m => isListed(m) || m.fav).sort(newest).slice(0, 80)
+    .map(m => ({ id: m.id, n: m.title || "", p: m.poster || "", s: m.service || "", l: isListed(m) ? 1 : 0, f: m.fav ? 1 : 0, w: m.watched ? 1 : 0 }));
+  const top = Object.values(L.movies || {}).filter(m => m.fav).map(m => ({ it: m, name: m.title })).sort(byFavRank).slice(0, 10)
+    .map(({ it }) => ({ id: it.id, n: it.title || "", p: it.poster || "" }));
+  return JSON.parse(JSON.stringify({ name: myName(), friends: friendIds(), invitedBy: settings().invitedBy || "", tv, movies, top }));
+}
+let profileTimer = null;
+function pushProfile() {
+  clearTimeout(profileTimer);
+  profileTimer = setTimeout(async () => {
+    if (!account.user || account.deleting || !backend || !backend.saveProfile) return;
+    try {
+      if (!settings().profileOn) { if (db.profileSig) { await backend.deleteProfile(account.user.uid); db.profileSig = ""; writeLocal(); } return; }
+      const data = profilePayload(), sig = JSON.stringify(data);
+      if (sig === db.profileSig) return;
+      await backend.saveProfile(account.user.uid, { ...data, updatedAt: Date.now() });
+      db.profileSig = sig; writeLocal();
+    } catch {}
+  }, 1500);
+}
+// People who added you (their profile lists you) become your friends too, unless you removed them.
+async function discoverFriends() {
+  if (!account.user || !backend || !backend.profilesWithFriend) return;
+  try {
+    const rows = await backend.profilesWithFriend(account.user.uid), removed = settings().friendsRemoved || {}, added = [];
+    for (const { id, data } of rows) {
+      if (id === myUid() || isFriend(id) || removed[id]) continue;
+      friends()[id] = { n: String((data && data.name) || "A friend").slice(0, 40), at: Date.now() }; added.push(friends()[id].n);
+    }
+    if (!added.length) return;
+    fpCache.at = 0; settings().profileOn = true; saveDb(); pushProfile();
+    toast(added.length === 1 ? `${added[0]} added you as a friend.` : `${added.length} people added you as a friend.`, "See", () => go("/friends"));
+    if (routePath() === "friends") renderFriends();
+  } catch {}
+}
+let fpCache = { at: 0, data: {} };
+async function loadFriendProfiles() {
+  const ids = friendIds();
+  if (Date.now() - fpCache.at < 60000 && ids.every(u => u in fpCache.data)) return fpCache.data;
+  const out = {};
+  await Promise.all(ids.map(async uid => { try { out[uid] = await backend.getProfile(uid); } catch { out[uid] = null; } }));
+  fpCache = { at: Date.now(), data: out };
+  let changed = false;
+  for (const [uid, p] of Object.entries(out)) if (p && p.name && friends()[uid] && friends()[uid].n !== p.name) { friends()[uid].n = p.name; changed = true; }
+  if (changed) saveDb();
+  return out;
+}
+const fallbackMovie = (id, title, poster) => ({ id: Number(id), title: title || "Movie", release_date: "", poster_path: tmdbPath(poster) || null,
+  overview: "", genres: [], "watch/providers": { results: {} } });
+function openFriendItem(type, id, title, poster) {
+  if (type === "movie") openExploreItem("movie", id, fallbackMovie(id, title, poster));
+  else go("/show/" + id);
+}
+const initialOf = n => esc((String(n || "?").trim()[0] || "?").toUpperCase());
+const itemRow = (type, x, sub, tag, rank) => `<button class="card fr-item" data-open="${type}" data-id="${esc(String(x.id))}" data-t="${esc(x.n || "")}" data-p="${esc(x.i || x.p || "")}">
+  ${rank ? `<span class="fr-rank">${rank}</span>` : ""}${posterHtml(x.i || x.p, x.n)}
+  <div class="body"><div class="title">${esc(x.n || "")}</div>${sub ? `<div class="sub">${sub}</div>` : ""}${tag ? `<span class="fr-tag">${tag}</span>` : ""}</div></button>`;
+function bindItemRows(root) {
+  root.querySelectorAll("[data-open]").forEach(b => b.onclick = () => openFriendItem(b.dataset.open, b.dataset.id, b.dataset.t, b.dataset.p));
+}
+function openNameSheet(after) {
+  sheet(`<h3>Your name on MyStream</h3><p>This is what friends see when you invite them or send them a show.</p>
+    <div class="field"><input id="dnIn" maxlength="40" value="${esc(myName())}" autocomplete="name"></div>
+    <button class="btn" data-a="save">Save</button>`, (m, close) => {
+    const inp = m.querySelector("#dnIn"); setTimeout(() => inp.select(), 50);
+    m.querySelector('[data-a="save"]').onclick = () => {
+      const v = inp.value.trim().slice(0, 40); if (!v) return inp.focus();
+      settings().displayName = v; saveDb(); pushProfile(); close(); toast(`Friends will see you as ${v}.`);
+      after ? after() : refresh();
+    };
+  });
+}
+// The Friends tab.
+async function renderFriends() {
+  if (!account.user) {
+    app.innerHTML = `${topBarHtml()}<div class="fr-page"><div class="fr-hero">${ICON.people.replace("<svg", '<svg width="44" height="44"')}
+      <h2>Watch with friends</h2>
+      <p>See what your friends are watching, send them shows you love, and find something to talk about.</p>
+      ${account.enabled ? `<button class="btn" data-a="register">Create free account</button><button class="btn ghost" data-a="signin">Sign in</button>` : ""}</div></div>`;
+    bindTopBar();
+    const r = app.querySelector('[data-a="register"]'); if (r) r.onclick = () => openAccountSheet("register");
+    const s = app.querySelector('[data-a="signin"]'); if (s) s.onclick = () => openAccountSheet("signin");
+    return;
+  }
+  app.innerHTML = `${topBarHtml()}<div class="fr-page">
+    <div class="fr-invite">
+      <h2>Invite friends</h2>
+      <p>Send your link. When a friend joins MyStream from it, you're friends automatically and can see what each other is watching.</p>
+      <div class="fr-btns"><button class="btn" data-a="invite">${SEND} Invite friends</button><button class="btn ghost" data-a="mine">Share my list</button></div>
+      <p class="sub" id="frJoined"></p>
+      <button class="linkish fr-name" data-a="name">Friends see you as <b>${esc(myName())}</b> · Change</button>
+    </div>
+    <div id="frBody"><div class="spinner"></div></div></div>`;
+  bindTopBar();
+  app.querySelector('[data-a="invite"]').onclick = () => { friendsOn(); shareOrCopy(inviteUrl(), "Join me on MyStream", `${myName()} invited you to MyStream, a free way to track the shows and movies you're watching and see what friends are watching.`); };
+  app.querySelector('[data-a="mine"]').onclick = () => { friendsOn(); shareOrCopy(profileUrl(), `${myName()} on MyStream`, `Here's what I'm watching and my top 10 movies on MyStream.`); };
+  app.querySelector('[data-a="name"]').onclick = () => openNameSheet();
+  discoverFriends();
+  if (backend && backend.countInvited) backend.countInvited(myUid()).then(n => { const el = $("#frJoined"); if (el && n) el.textContent = `${n} friend${n === 1 ? "" : "s"} joined MyStream from your link.`; }).catch(() => {});
+  const profiles = await loadFriendProfiles();
+  if (routePath() !== "friends") return;
+  const body = $("#frBody"); if (!body) return;
+  const ids = friendIds();
+  if (!ids.length) {
+    body.innerHTML = `<p class="empty">No friends yet. Invite someone above, or tap Recommend on any show or movie to send it to a friend.</p>`;
+    return;
+  }
+  const movieMode = mode() === "movie", field = movieMode ? "movies" : "tv";
+  const mineTv = new Set(Object.values(db.lists.me.shows || {}).filter(isListed).map(s => String(s.id)));
+  const mineMv = new Set(Object.values(db.lists.me.movies || {}).filter(isListed).map(m => String(m.id)));
+  const mine = movieMode ? mineMv : mineTv;
+  const agg = new Map();
+  for (const uid of ids) {
+    const p = profiles[uid]; if (!p) continue;
+    for (const x of (p[field] || []).filter(x => x.l)) {
+      const a = agg.get(String(x.id)) || { x, who: [] };
+      a.who.push(friends()[uid].n); agg.set(String(x.id), a);
+    }
+  }
+  const watching = [...agg.values()].sort((a, b) => b.who.length - a.who.length || (a.x.n || "").localeCompare(b.x.n || "")).slice(0, 40);
+  const talk = ids.map(uid => {
+    const p = profiles[uid]; if (!p) return null;
+    const both = [...(p.tv || []).filter(x => x.l && mineTv.has(String(x.id))), ...(p.movies || []).filter(x => x.l && mineMv.has(String(x.id)))];
+    return both.length ? { uid, n: friends()[uid].n, both } : null;
+  }).filter(Boolean).sort((a, b) => b.both.length - a.both.length);
+  body.innerHTML = `
+    <div class="section-label">Friends are watching · ${movieMode ? "Movies" : "TV shows"}</div>
+    ${watching.length ? `<div class="list fr-list">${watching.map(a => itemRow(movieMode ? "movie" : "tv", a.x, esc(a.who.join(", ")), mine.has(String(a.x.id)) ? "You're watching this too" : "")).join("")}</div>`
+      : `<p class="empty">Nothing on your friends' ${movieMode ? "movie" : "TV"} lists yet.</p>`}
+    ${talk.length ? `<div class="section-label">Talk about it</div><div class="fr-talk">${talk.map(t => `<div class="fr-talkrow"><span class="fr-av">${initialOf(t.n)}</span>
+      <div><b>You and ${esc(t.n)}</b> both watch ${t.both.slice(0, 4).map(x => esc(x.n)).join(", ")}${t.both.length > 4 ? ` and ${t.both.length - 4} more` : ""}.</div></div>`).join("")}</div>` : ""}
+    <div class="section-label">Your friends (${ids.length})</div>
+    <div class="list">${ids.map(uid => { const p = profiles[uid], f = friends()[uid];
+      const nTv = p ? (p.tv || []).filter(x => x.l).length : 0, nMv = p ? (p.movies || []).filter(x => x.l).length : 0;
+      return `<button class="card fr-friend" data-u="${esc(uid)}" data-n="${esc(f.n)}"><span class="fr-av">${initialOf(f.n)}</span>
+        <div class="body"><div class="title">${esc(f.n)}</div><div class="sub">${p ? `Watching ${nTv} show${nTv === 1 ? "" : "s"} · ${nMv} movie${nMv === 1 ? "" : "s"}` : "Hasn't shared a list yet"}</div></div>${ICON.chev}</button>`; }).join("")}</div>`;
+  bindItemRows(body);
+  body.querySelectorAll("[data-u]").forEach(b => b.onclick = () => go(`/u/${b.dataset.u}?n=${encodeURIComponent(b.dataset.n)}`));
+}
+// Someone's profile: from the Friends tab, or a shared link (#/u/… or #/invite/…).
+async function renderUser(uid, name, invite) {
+  const back = () => account.user ? go("/friends") : go("/");
+  app.innerHTML = `<header class="bar"><button class="icon-btn" id="back" aria-label="Back">${ICON.back}</button><h1>${esc(name || "Profile")}</h1></header><div class="spinner"></div>`;
+  $("#back").onclick = back;
+  await backendReady;
+  let p = null;
+  try { p = backend && backend.getProfile ? await backend.getProfile(uid) : null; } catch {}
+  if (routePath() !== (invite ? "invite/" : "u/") + uid) return;
+  const nm = (p && p.name) || name || "Your friend", me = uid === myUid(), friend = isFriend(uid);
+  const live = (arr) => (arr || []).filter(x => x.l);
+  const tv = live(p && p.tv), mv = live(p && p.movies), top = (p && p.top) || [];
+  app.innerHTML = `<header class="bar"><button class="icon-btn" id="back" aria-label="Back">${ICON.back}</button><h1>${esc(nm)}</h1></header>
+    <div class="fr-page">
+      <div class="fr-head"><span class="fr-av big">${initialOf(nm)}</span>
+        <div><h2>${invite && !me ? `${esc(nm)} invited you to MyStream` : esc(nm)}</h2>
+        <p class="sub">${me ? "This is your profile. Friends and anyone you send your link to can see it." : invite ? "A free, simple way to track what you're watching on every service, and see what your friends are watching." : "On MyStream"}</p></div></div>
+      ${me ? `<button class="btn" data-a="share">${SEND} Share my list</button>`
+        : !account.user ? (account.enabled ? `<div class="fr-cta"><button class="btn" data-a="register">Join MyStream free</button><button class="btn ghost" data-a="signin">I have an account</button>
+            <p class="sub">You'll be friends with ${esc(nm)} automatically.</p></div>` : "")
+        : friend ? "" : `<button class="btn" data-a="add">${ICON.people.replace("<svg", '<svg width="18" height="18"')} Add ${esc(nm)} as a friend</button>`}
+      ${!p ? `<p class="empty">${esc(nm)} hasn't shared a list yet.</p>` : ""}
+      ${top.length ? `<div class="section-label">Top ${top.length} movies</div><div class="list fr-list">${top.map((x, i) => itemRow("movie", x, "", "", i + 1)).join("")}</div>` : ""}
+      ${tv.length ? `<div class="section-label">Watching · TV shows (${tv.length})</div><div class="list fr-list">${tv.map(x => itemRow("tv", x, x.s ? esc(x.s) : "", "")).join("")}</div>` : ""}
+      ${mv.length ? `<div class="section-label">Watching · Movies (${mv.length})</div><div class="list fr-list">${mv.map(x => itemRow("movie", x, x.s ? esc(x.s) : "", "")).join("")}</div>` : ""}
+      ${friend && !me ? `<button class="btn ghost danger-text" data-a="remove">Remove ${esc(nm)} from friends</button>` : ""}
+    </div>`;
+  $("#back").onclick = back;
+  bindItemRows(app);
+  const on = (a, f) => { const b = app.querySelector(`[data-a="${a}"]`); if (b) b.onclick = f; };
+  on("share", () => { friendsOn(); shareOrCopy(profileUrl(), `${myName()} on MyStream`, "Here's what I'm watching and my top 10 movies on MyStream."); });
+  on("register", () => { settings().seenWelcome = true; openAccountSheet("register"); });
+  on("signin", () => { settings().seenWelcome = true; openAccountSheet("signin"); });
+  on("add", () => { if (addFriend(uid, nm)) toast(`You and ${nm} are now friends.`); renderUser(uid, nm, invite); });
+  on("remove", () => { if (!confirm(`Remove ${nm} from your friends?`)) return; removeFriend(uid); toast(`Removed ${nm}.`); go("/friends"); });
+}
+// Delete your account and everything saved with it (App Store rule: this has to be possible inside the app).
+function openDeleteAccount() {
+  sheet(`<h3>Delete your account?</h3>
+    <p>This permanently deletes your account, your saved lists, your friend profile and your Popular on MyStream entry. Shared lists you own are deleted too, and you leave the others. This can't be undone.</p>
+    <p class="sub">Tip: export a backup first if you might want your list later.</p>
+    <div id="delErr" class="err" hidden></div>
+    <button class="btn danger" data-a="del">Delete my account</button>`, (m, close) => {
+    m.querySelector('[data-a="del"]').onclick = async ev => {
+      const btn = ev.currentTarget, err = m.querySelector("#delErr");
+      btn.disabled = true; btn.textContent = "Deleting…"; err.hidden = true;
+      const uid = myUid();
+      account.deleting = true;
+      for (const k of Object.keys(pushTimers)) { clearTimeout(pushTimers[k]); delete pushTimers[k]; }
+      clearTimeout(statsTimer); clearTimeout(profileTimer);
+      try {
+        for (const [k, L] of Object.entries(db.lists)) {
+          if (k === "me") continue;
+          try { if (L.owner === uid) await backend.deleteList(k); else await backend.leaveList(k, uid); } catch {}
+        }
+        await backend.deleteAccount(uid);
+        close();
+        try { localStorage.removeItem("myshows-v1"); } catch {}
+        toast("Your account was deleted.");
+      } catch (e) {
+        account.deleting = false;
+        btn.disabled = false; btn.textContent = "Delete my account"; err.hidden = false;
+        err.textContent = e && e.code === "auth/requires-recent-login"
+          ? "For your security, sign out, sign back in, and then delete your account right away."
+          : "Couldn't delete your account. Check your connection and try again.";
+      }
+    };
+  });
+}
+
 /* ---------- welcome page (first visit) + tutorial ---------- */
 const ICONSVG = `<svg viewBox="0 0 512 512" aria-hidden="true"><defs><linearGradient id="lgg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd27a"/><stop offset="1" stop-color="#f0a92e"/></linearGradient></defs>
   <rect width="512" height="512" rx="112" fill="#1d2028"/><rect x="104" y="104" width="304" height="212" rx="44" fill="none" stroke="url(#lgg)" stroke-width="30"/>
@@ -3408,6 +3782,7 @@ function showLanding() {
            ["▶", "Know where it streams", "Each show knows its service, with a button that takes you there to watch."],
            ["◎", "Find something new", "Explore what's popular on the services you pay for, plus free ones like Tubi and The Roku Channel."],
            ["♥", "Favorites for rewatching", "Save comfort shows, sort them into categories, rank your top movies, or let it pick one for you."],
+           ["👥", "Watch with friends", "See what your friends are watching, send them shows you love, and find something to talk about."],
            ["☁", "On all your devices", "A free account saves your list and keeps your phone and computer in sync."]]
           .map(([i, t, d]) => `<div class="ld-feat"><span class="ld-fi">${i}</span><div><b>${t}</b><p>${d}</p></div></div>`).join("")}
       </div>
@@ -3423,12 +3798,13 @@ function showLanding() {
 function hideLanding() { const el = $("#landing"); if (el) el.remove(); document.body.classList.remove("landing-on"); }
 
 const TUTORIAL = [
-  ["👋", "Welcome to MyStream", "A quick tour: seven cards, about 30 seconds. Swipe or tap Next."],
+  ["👋", "Welcome to MyStream", "A quick tour: eight cards, about 30 seconds. Swipe or tap Next."],
   ["＋", "Add what you're watching", "Tap the gold ＋ at the top to search for a show or movie. The ★ puts it on your Watching list, and the ♥ saves it to Favorites. Tap a result to see more first."],
   ["✓", "Check off episodes", "Open a show to tick episodes as you watch, or tap Mark all as watched. Your list sorts itself into In progress, Haven't started and Caught up. Tap a heading to fold it away."],
   ["⇄", "TV shows or Movies", "The switch under the tabs flips every page between TV shows and Movies. Graphic / Minimal swaps posters for a compact list."],
   ["◎", "Explore what's new", "Explore shows what's popular on your services. Filter by service, genre or sort. ✓ means you've seen it, and the eye hides it, so you can work down the list."],
   ["♥", "Favorites for rewatching", "Sort favorites into categories like Rewatch or Bedtime, rank your top movies, or tap Pick one for me when you can't decide."],
+  ["👥", "Friends", "Invite friends from the Friends tab to see what they're watching. Tap Recommend on any show or movie to send it to someone."],
   ["⚙", "Make it yours", "The gear holds your streaming services, favorite categories, account and backup. You can reopen this tour there any time."]
 ];
 function openTutorial(step = 0) {

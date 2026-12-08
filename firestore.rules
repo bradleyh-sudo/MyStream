@@ -25,5 +25,12 @@ service cloud.firestore {
       allow read: if request.auth != null;
       allow write: if request.auth != null && request.auth.uid == uid;
     }
+    // Friends: each person's profile (name, what they're watching, top movies). Anyone with the link can open one profile;
+    // signed-in users can search them (to find who added them as a friend); only you can write yours.
+    match /profiles/{uid} {
+      allow get: if true;
+      allow list: if request.auth != null;
+      allow write: if request.auth != null && request.auth.uid == uid;
+    }
   }
 }
