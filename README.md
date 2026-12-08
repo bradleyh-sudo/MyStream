@@ -18,3 +18,10 @@ Accounts use Firebase (free plan) so your list is saved and syncs across devices
 5. **Project settings (gear) → Your apps → Web (`</>`)** → register an app → copy the `firebaseConfig` values into `FIREBASE_CONFIG` in `index.html`.
 
 The config values aren't secret (every Firebase web app ships them); the Firestore rules are what keep each person's list private.
+
+
+## iPhone app
+
+The `native/` folder wraps this web app as an iPhone app with Capacitor. See
+[native/APP_STORE.md](native/APP_STORE.md) for what's done, what still needs an Apple Developer account,
+and a draft App Store listing. Privacy policy: [privacy.html](privacy.html), support: [support.html](support.html).

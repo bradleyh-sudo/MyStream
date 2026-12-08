@@ -1,0 +1,17 @@
+{
+  "name": "mystream-native",
+  "private": true,
+  "description": "MyStream as an iPhone (and later Android) app. The app itself is ../index.html; this folder wraps it with Capacitor.",
+  "scripts": {
+    "build": "node build-www.mjs",
+    "sync": "npm run build && npx cap sync",
+    "ios": "npm run sync && npx cap open ios"
+  },
+  "dependencies": {
+    "@capacitor/core": "^7.6.11",
+    "@capacitor/ios": "^7.6.11"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^7.6.11"
+  }
+}

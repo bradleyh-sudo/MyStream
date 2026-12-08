@@ -1,0 +1,29 @@
+# Builds the iPhone app for the simulator on every change to native/, to prove it compiles.
+# No Apple account needed. Signing and TestFlight uploads come later, once the Apple Developer account exists.
+name: iOS build check
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["native/**", ".github/workflows/ios-build.yml"]
+jobs:
+  build:
+    runs-on: macos-15
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: native
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install Capacitor
+        run: npm ci
+      - name: Copy the web app into the iOS project
+        run: npm run build && npx cap sync ios
+      - name: Build for the iPhone simulator (unsigned)
+        run: |
+          xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Debug \
+            -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' \
+            CODE_SIGNING_ALLOWED=NO build | tail -40

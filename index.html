@@ -355,7 +355,8 @@ body.has-bulk{padding-bottom:calc(env(safe-area-inset-bottom) + 150px)}
 .sec-head .sec-chev{width:15px;height:15px;flex:none;transition:transform .15s}
 .sec-head.closed .sec-chev{transform:rotate(-90deg)}
 .sec-head.closed{opacity:.85}
-.appver{text-align:center;font-size:12px;color:var(--muted);margin-top:6px}
+.appver{text-align:center;font-size:12px;color:var(--muted);margin-top:6px;line-height:1.7}
+.appver a,.ld-foot a{color:inherit}
 .updatebar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 16px);z-index:30;width:calc(100% - 32px);max-width:480px;
   display:flex;align-items:center;gap:12px;background:var(--accent);color:var(--accent-ink);border-radius:14px;padding:10px 10px 10px 16px;font-weight:600;box-shadow:0 8px 24px rgba(0,0,0,.25)}
 .updatebar span{flex:1}
@@ -1298,7 +1299,7 @@ function openMainMenu() {
     <p>${u ? "Your list is saved to your account. You can also export a backup file." : "Without an account, your shows are saved in this browser only. Export a backup file to keep them safe or move them to another device."}</p>
     <button class="btn ghost" data-a="export">Export backup</button>
     <button class="btn ghost" data-a="import">Import backup</button>
-    <p class="appver">MyStream version ${APP_VERSION}</p>
+    <p class="appver"><a href="privacy.html" target="_blank" rel="noopener">Privacy</a> · <a href="support.html" target="_blank" rel="noopener">Help &amp; support</a><br>MyStream version ${APP_VERSION}</p>
   `, (m, close) => {
     const on = (a, f) => { const b = m.querySelector(`[data-a="${a}"]`); if (b) b.onclick = f; };
     m.querySelector('[data-close]').textContent = "Close";
@@ -3786,7 +3787,7 @@ function showLanding() {
            ["☁", "On all your devices", "A free account saves your list and keeps your phone and computer in sync."]]
           .map(([i, t, d]) => `<div class="ld-feat"><span class="ld-fi">${i}</span><div><b>${t}</b><p>${d}</p></div></div>`).join("")}
       </div>
-      <p class="ld-foot">Free. No ads. Show info from TVMaze and TMDB.</p>
+      <p class="ld-foot">Free. No ads. Show info from TVMaze and TMDB. <a href="privacy.html">Privacy</a></p>
     </div>`;
   document.body.appendChild(el);
   document.body.classList.add("landing-on");

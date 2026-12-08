@@ -1,0 +1,9 @@
+{
+  "appId": "io.github.bradleyhsudo.mystream",
+  "appName": "MyStream",
+  "webDir": "www",
+  "ios": {
+    "contentInset": "never",
+    "backgroundColor": "#14161c"
+  }
+}
